@@ -3,11 +3,22 @@
   "name": "preview-lab",
   "version": "0.5.0",
   "description": "Fast UI/UX screen review for coding agents: capture, review in a branded lab, feedback straight back to the session.",
-  "author": { "name": "dbalas" },
-  "homepage": "https://github.com/dbalas/preview-lab",
-  "repository": "https://github.com/dbalas/preview-lab",
+  "author": {
+    "name": "dbalas"
+  },
+  "homepage": "https://github.com/dbalas/dbalas-skills/tree/main/plugins/preview-lab",
+  "repository": "https://github.com/dbalas/dbalas-skills",
   "license": "MIT",
-  "keywords": ["ui", "ux", "design-review", "accessibility", "screenshots", "visual-qa", "feedback", "agent-skills"],
+  "keywords": [
+    "ui",
+    "ux",
+    "design-review",
+    "accessibility",
+    "screenshots",
+    "visual-qa",
+    "feedback",
+    "agent-skills"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -15,7 +26,10 @@
         "shortDescription": "Review UI changes on screenshots",
         "developerName": "dbalas",
         "category": "Developer Tools",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "defaultPrompt": [
           "Let me review the screens you just changed.",
           "Do a complete review of the checkout screens."

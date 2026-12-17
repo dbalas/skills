@@ -1,0 +1,32 @@
+{
+  "name": "dbalas-skills",
+  "interface": {
+    "displayName": "dbalas skills"
+  },
+  "plugins": [
+    {
+      "name": "preview-lab",
+      "source": {
+        "source": "local",
+        "path": "./plugins/preview-lab"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "shipnote",
+      "source": {
+        "source": "local",
+        "path": "./plugins/shipnote"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 {
-  "name": "preview-lab",
-  "version": "0.5.0",
+  "name": "dbalas-skills",
   "private": true,
-  "description": "Fast UI/UX screen review for coding agents: capture, review in a branded lab, feedback straight back to the session.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node test/smoke.mjs" }
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node plugins/preview-lab/test/smoke.mjs && node plugins/shipnote/test/smoke.mjs"
+  }
 }

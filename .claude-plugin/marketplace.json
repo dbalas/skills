@@ -1,14 +1,19 @@
 {
-  "name": "preview-lab",
-  "description": "Preview Lab: fast UI/UX screen review for coding agents.",
+  "name": "dbalas-skills",
+  "description": "dbalas's agent skills: Preview Lab, shipnote.",
   "owner": {
     "name": "dbalas"
   },
   "plugins": [
     {
       "name": "preview-lab",
-      "source": "./",
+      "source": "./plugins/preview-lab",
       "description": "Fast UI/UX screen review for coding agents: capture, review in a branded lab, feedback straight back to the session."
+    },
+    {
+      "name": "shipnote",
+      "source": "./plugins/shipnote",
+      "description": "Short shareable HTML notes of what you built: where to open it, real screenshots, what changed, in the project's own look. A Claude artifact or one offline HTML file."
     }
   ]
 }
