@@ -1,8 +1,8 @@
 <h1 align="center">dbalas-skills</h1>
 
 <p align="center">
-  <b>Agent skills for shipping UI: review it, then show it.</b><br>
-  One marketplace for Claude Code, Codex and Gemini CLI. Every skill also installs on its own in any agent that supports <a href="https://agentskills.io">Agent Skills</a>.
+  <b>General-purpose skills for coding agents.</b><br>
+  One marketplace for Claude Code, Codex, Gemini CLI and more. Every skill also installs on its own in any agent that supports <a href="https://agentskills.io">Agent Skills</a>.
 </p>
 
 <p align="center">
@@ -13,6 +13,8 @@
 </p>
 
 ## Skills
+
+Generic skills that work in any project and any agent: no project-specific setup, no dependencies to install.
 
 | Skill | What it does | Start it with | Version |
 |---|---|---|---|
@@ -27,7 +29,7 @@ Each skill has its own README with the details: [Preview Lab](plugins/preview-la
 
 ### The whole marketplace
 
-Add the marketplace once, then install the skills you want from it.
+In agents with plugin marketplaces, add this one once, then install the skills you want from it. Any other agent can install the skills one by one ([below](#one-skill-any-agent)).
 
 **Claude Code**
 
@@ -55,7 +57,7 @@ gemini extensions install https://github.com/dbalas/dbalas-skills
 
 ### One skill, any agent
 
-[`npx skills`](https://github.com/vercel-labs/skills) installs skills into Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and 60+ more agents.
+[`npx skills`](https://github.com/vercel-labs/skills) installs skills into Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode and 60+ more agents.
 
 ```bash
 npx skills add dbalas/dbalas-skills --skill preview-lab   # one skill
@@ -75,7 +77,7 @@ Add `-a <agent>` (for example `-a codex`) to install for one agent only.
 | Claude Code | `claude plugin marketplace update dbalas-skills`, then `claude plugin update <skill>@dbalas-skills` | `claude plugin uninstall <skill>@dbalas-skills` |
 | Codex | `codex plugin marketplace upgrade dbalas-skills` | `codex plugin remove <skill>@dbalas-skills` |
 | Gemini CLI | `gemini extensions update dbalas-skills` | `gemini extensions uninstall dbalas-skills` |
-| `npx skills` | `npx skills update` | `npx skills remove <skill>` |
+| Any agent (`npx skills`) | `npx skills update` | `npx skills remove <skill>` |
 
 ## Requirements
 

@@ -1,5 +1,5 @@
 {
   "name": "dbalas-skills",
   "version": "1.0.0",
-  "description": "dbalas's agent skills: Preview Lab (UI review) and shipnote (shareable notes of what you built)."
+  "description": "General-purpose skills for coding agents: Claude Code, Codex, Gemini CLI and more."
 }

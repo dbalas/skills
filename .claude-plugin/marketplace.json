@@ -1,6 +1,6 @@
 {
   "name": "dbalas-skills",
-  "description": "dbalas's agent skills: Preview Lab, shipnote.",
+  "description": "General-purpose skills for coding agents: Claude Code, Codex, Gemini CLI and more.",
   "owner": {
     "name": "dbalas"
   },
