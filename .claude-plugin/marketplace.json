@@ -6,19 +6,24 @@
   },
   "plugins": [
     {
-      "name": "preview-lab",
-      "source": "./plugins/preview-lab",
+      "name": "preview-it",
+      "source": "./plugins/preview-it",
       "description": "Fast UI/UX screen review for coding agents: capture, review in a branded lab, feedback straight back to the session."
     },
     {
-      "name": "shipnote",
-      "source": "./plugins/shipnote",
+      "name": "brief-it",
+      "source": "./plugins/brief-it",
       "description": "Short shareable HTML notes of what you built: where to open it, real screenshots, what changed, in the project's own look. A Claude artifact or one offline HTML file."
     },
     {
-      "name": "crew-review",
-      "source": "./plugins/crew-review",
+      "name": "review-it",
+      "source": "./plugins/review-it",
       "description": "One exhaustive multi-agent review of your branch before the PR: detects frontend and backend changes, runs the reviewers that apply, verifies every finding and fixes the clear ones."
+    },
+    {
+      "name": "grill-it",
+      "source": "./plugins/grill-it",
+      "description": "Stress-tests a plan, design or idea in a few rounds of interactive question cards: every question comes with a recommended answer and room for your own, and obvious decisions are confirmed in one go."
     }
   ]
 }

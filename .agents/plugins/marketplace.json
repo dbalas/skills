@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "preview-lab",
+      "name": "preview-it",
       "source": {
         "source": "local",
-        "path": "./plugins/preview-lab"
+        "path": "./plugins/preview-it"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -17,10 +17,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "shipnote",
+      "name": "brief-it",
       "source": {
         "source": "local",
-        "path": "./plugins/shipnote"
+        "path": "./plugins/brief-it"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -29,16 +29,28 @@
       "category": "Productivity"
     },
     {
-      "name": "crew-review",
+      "name": "review-it",
       "source": {
         "source": "local",
-        "path": "./plugins/crew-review"
+        "path": "./plugins/review-it"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "grill-it",
+      "source": {
+        "source": "local",
+        "path": "./plugins/grill-it"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "grill-it",
+  "version": "0.1.0",
+  "description": "Stress-tests a plan, design or idea in a few rounds of interactive question cards: every question comes with a recommended answer and room for your own, and obvious decisions are confirmed in one go.",
+  "author": {
+    "name": "dbalas"
+  },
+  "homepage": "https://github.com/dbalas/dbalas-skills/tree/main/plugins/grill-it",
+  "repository": "https://github.com/dbalas/dbalas-skills",
+  "license": "MIT",
+  "keywords": [
+    "planning",
+    "design",
+    "interview",
+    "decisions",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "grill-it",
+        "shortDescription": "Stress-test a plan with question cards",
+        "developerName": "dbalas",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "/grill-it the plan we just discussed"
+        ],
+        "longDescription": "Interviews you about a plan, design or idea until nothing is left assumed. Every question is an interactive card with a recommended answer first and room to write your own. Independent decisions are asked together, obvious ones are confirmed in a single card, and facts are looked up instead of asked."
+      }
+    }
+  }
+}

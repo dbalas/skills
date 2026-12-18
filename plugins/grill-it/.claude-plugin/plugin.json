@@ -1,0 +1,10 @@
+{
+  "name": "grill-it",
+  "description": "Stress-tests a plan, design or idea in a few rounds of interactive question cards: every question comes with a recommended answer and room for your own, and obvious decisions are confirmed in one go.",
+  "version": "0.1.0",
+  "author": { "name": "dbalas" },
+  "homepage": "https://github.com/dbalas/dbalas-skills/tree/main/plugins/grill-it",
+  "repository": "https://github.com/dbalas/dbalas-skills",
+  "license": "MIT",
+  "keywords": ["planning", "design", "interview", "decisions", "agent-skills"]
+}

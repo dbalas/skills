@@ -7,7 +7,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node plugins/preview-lab/test/smoke.mjs && node plugins/shipnote/test/smoke.mjs && node plugins/crew-review/test/smoke.mjs"
+    "test": "node plugins/preview-it/test/smoke.mjs && node plugins/brief-it/test/smoke.mjs && node plugins/review-it/test/smoke.mjs"
   },
   "description": "General-purpose skills for coding agents: Claude Code, Codex, Gemini CLI and more."
 }

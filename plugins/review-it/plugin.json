@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "review-it",
+  "version": "0.3.0",
+  "description": "One exhaustive multi-agent review of your branch before the PR: detects frontend and backend changes, runs the reviewers that apply, verifies every finding and fixes the clear ones.",
+  "author": {
+    "name": "dbalas"
+  },
+  "homepage": "https://github.com/dbalas/dbalas-skills/tree/main/plugins/review-it",
+  "repository": "https://github.com/dbalas/dbalas-skills",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "multi-agent",
+    "frontend",
+    "backend",
+    "accessibility",
+    "performance",
+    "security",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "review-it",
+        "shortDescription": "Review your branch once, with a team of agents",
+        "developerName": "dbalas",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "/review-it"
+        ],
+        "longDescription": "Maps the change, launches the frontend and backend reviewers that apply (UX, UI, accessibility, architecture, optimization, performance, tests, bugs, regressions, security), makes them account for every file, verifies each finding, fixes the clear ones and asks about the rest. Run it again on the same change for an optional second look."
+      }
+    }
+  }
+}

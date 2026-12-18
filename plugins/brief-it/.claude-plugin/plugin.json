@@ -1,0 +1,11 @@
+{
+  "name": "brief-it",
+  "description": "Short shareable HTML notes of what you built: where to open it, real screenshots, what changed, in the project's own look. A Claude artifact or one offline HTML file.",
+  "version": "0.1.0",
+  "author": { "name": "dbalas" },
+  "homepage": "https://github.com/dbalas/dbalas-skills/tree/main/plugins/brief-it",
+  "repository": "https://github.com/dbalas/dbalas-skills",
+  "license": "MIT",
+  "keywords": ["handoff", "changelog", "screenshots", "artifacts", "team-updates", "agent-skills"]
+}
+
