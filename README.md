@@ -7,7 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-4f46e5" alt="MIT license">
-  <img src="https://img.shields.io/badge/skills-2-4f46e5" alt="2 skills">
+  <img src="https://img.shields.io/badge/skills-4-4f46e5" alt="4 skills">
   <img src="https://img.shields.io/badge/dependencies-0-4f46e5" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/node-%E2%89%A518-4f46e5" alt="Node 18 or newer">
 </p>
@@ -20,8 +20,9 @@ Generic skills that work in any project and any agent: no project-specific setup
 |---|---|---|---|
 | **[Preview Lab](plugins/preview-lab)** | Opens the screens your agent changed in a review page styled like your project. You approve them or mark what to change, and the feedback goes straight back to the session, round after round. | *"let me review the checkout screens"* or `/preview-lab` | 0.5.0 |
 | **[shipnote](plugins/shipnote)** | Turns what you just built into the note you'd send a teammate, as one short page: where to open it, real screenshots, what changed and its status, in the project's own look. You get a Claude artifact, or one offline HTML file. | `/shipnote` | 0.1.0 |
+| **[crew-review](plugins/crew-review)** | Reviews your branch once, thoroughly, with a crew of agents: frontend, backend or both, depending on what changed. It verifies every finding, fixes the clear ones and asks about the rest. Comes with `crew-recheck`, an optional second look. | `/crew-review`, then `/crew-recheck` if you want | 0.1.0 |
 
-Each skill has its own README with the details: [Preview Lab](plugins/preview-lab/README.md), [shipnote](plugins/shipnote/README.md).
+Each skill has its own README with the details: [Preview Lab](plugins/preview-lab/README.md), [shipnote](plugins/shipnote/README.md), [crew-review](plugins/crew-review/README.md).
 
 ![Preview Lab: screens grouped by flow, each with its review tips](plugins/preview-lab/docs/grid.png)
 
@@ -37,6 +38,7 @@ In agents with plugin marketplaces, add this one once, then install the skills y
 /plugin marketplace add dbalas/dbalas-skills
 /plugin install preview-lab@dbalas-skills
 /plugin install shipnote@dbalas-skills
+/plugin install crew-review@dbalas-skills
 ```
 
 From a terminal: `claude plugin marketplace add dbalas/dbalas-skills`, then `claude plugin install <skill>@dbalas-skills`.
@@ -47,6 +49,7 @@ From a terminal: `claude plugin marketplace add dbalas/dbalas-skills`, then `cla
 codex plugin marketplace add dbalas/dbalas-skills
 codex plugin add preview-lab@dbalas-skills
 codex plugin add shipnote@dbalas-skills
+codex plugin add crew-review@dbalas-skills
 ```
 
 **Gemini CLI.** Gemini installs a repository as one extension, so this command installs every skill at once.
@@ -62,13 +65,14 @@ gemini extensions install https://github.com/dbalas/dbalas-skills
 ```bash
 npx skills add dbalas/dbalas-skills --skill preview-lab   # one skill
 npx skills add dbalas/dbalas-skills --skill shipnote
+npx skills add dbalas/dbalas-skills --skill crew-review --skill crew-recheck
 npx skills add dbalas/dbalas-skills --all                 # every skill
 npx skills add dbalas/dbalas-skills --list                # see what is in the repo
 ```
 
 Add `-a <agent>` (for example `-a codex`) to install for one agent only.
 
-**By hand.** Copy `plugins/<skill>/skills/<skill>/` into your agent's skills folder (`~/.claude/skills/`, `~/.agents/skills/`, …). For agents without skills support, add one line to `AGENTS.md`: *"For UI reviews, follow `<path>/preview-lab/SKILL.md`."*
+**By hand.** Copy `plugins/<plugin>/skills/<skill>/` into your agent's skills folder (`~/.claude/skills/`, `~/.agents/skills/`, …). For agents without skills support, add one line to `AGENTS.md`: *"For UI reviews, follow `<path>/preview-lab/SKILL.md`."*
 
 ### Update and remove
 
@@ -81,7 +85,7 @@ Add `-a <agent>` (for example `-a codex`) to install for one agent only.
 
 ## Requirements
 
-- **Node 18 or newer.** Both skills run zero-dependency Node scripts. Node 22 or newer adds full-page, element and interactive screenshots.
+- **Node 18 or newer.** The skills run zero-dependency Node scripts. Node 22 or newer adds full-page, element and interactive screenshots.
 - **Chrome, Edge or Chromium** for screenshots. Set `PREVIEW_LAB_CHROME` or `SHIPNOTE_CHROME` if yours is in an unusual place.
 
 ## Moved from `dbalas/preview-lab`
@@ -96,14 +100,14 @@ This repository used to be `dbalas/preview-lab`. Old links, clones and installs 
 ## Repository layout
 
 ```text
-plugins/<skill>/                  one plugin per skill: manifests, README, docs, tests
+plugins/<plugin>/                 one plugin per skill or family: manifests, README, docs, tests
   skills/<skill>/SKILL.md         the skill: instructions, scripts, assets
 .claude-plugin/marketplace.json   Claude Code marketplace (also read by Codex and npx skills)
 .agents/plugins/marketplace.json  Codex marketplace
 gemini-extension.json, skills/    Gemini CLI extension (skills/ links to each plugin's skill)
 ```
 
-Each skill is versioned on its own and tagged `<skill>-v<version>`.
+Each plugin is versioned on its own and tagged `<plugin>-v<version>`.
 
 ## Develop
 
