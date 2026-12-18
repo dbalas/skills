@@ -1,6 +1,6 @@
 {
   "name": "crew-review",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "One exhaustive multi-agent review of your branch before the PR: detects frontend and backend changes, runs the reviewers that apply, verifies every finding and fixes the clear ones.",
   "license": "MIT",

@@ -29,7 +29,7 @@ Do not only read: for each changed function or screen, run it in your head with 
 - B5 Async: missing awaits, races, stale closures, out-of-order responses, double submit, cancellation, use after unmount or close.
 - B6 Shared state: concurrent writes, read-then-write, mutation of shared objects, cache out of step, non-atomic updates.
 - B7 Failures: swallowed errors, wrong fallback, partial writes, resources left open, retries that repeat an effect.
-- B8 Environment: missing config, other browsers or OS versions, first run, upgrade with old data or local storage, offline.
+- B8 Environment: missing config, other browsers or OS versions, first run, upgrade with old data or local storage, offline. New config keys and environment variables are set and listed wherever the project keeps them (example env file, deploy config, CI).
 
 **Regressions**
 - B9 Callers: every user of something changed still works: signature, return value, nullability, errors, order, side effects, timing.
