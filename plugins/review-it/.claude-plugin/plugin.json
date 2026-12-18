@@ -5,8 +5,8 @@
   "author": {
     "name": "dbalas"
   },
-  "homepage": "https://github.com/dbalas/dbalas-skills/tree/main/plugins/review-it",
-  "repository": "https://github.com/dbalas/dbalas-skills",
+  "homepage": "https://github.com/dbalas/skills/tree/main/plugins/review-it",
+  "repository": "https://github.com/dbalas/skills",
   "license": "MIT",
   "keywords": [
     "code-review",

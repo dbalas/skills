@@ -246,7 +246,7 @@ $('#send').textContent = DATA ? T.sendCopy : T.send; $('#copy').textContent = T.
 $('#notesTitle').textContent = T.notesTitle; $('#notesHint').textContent = T.notesHint; $('#general').placeholder = T.notesPh; $('#notesDone').textContent = $('#outDone').textContent = T.notesDone; $('#outHint').textContent = T.copyManual;
 $('#sentTitle').textContent = T.sent; $('#sentHint').textContent = T.sentHint; $('#sentDone').textContent = T.sentDone;
 $('#dlg').setAttribute('aria-label', T.item);
-$('#foot').innerHTML = `${esc(T.madeWith)} <i role="img" aria-label="${esc(T.heart)}">♥</i> · <a href="https://github.com/dbalas/dbalas-skills" target="_blank" rel="noopener">preview-it</a>`;
+$('#foot').innerHTML = `${esc(T.madeWith)} <i role="img" aria-label="${esc(T.heart)}">♥</i> · <a href="https://github.com/dbalas/skills" target="_blank" rel="noopener">preview-it</a>`;
 $('#close').setAttribute('aria-label', T.close); $('#close').title = `${T.close} (Esc)`; $('#prev').setAttribute('aria-label', T.prevItem); $('#next').setAttribute('aria-label', T.nextItem);
 const logo = $('#logo');
 if (BRAND.logo.trim().startsWith('<svg')) { logo.classList.add('img'); logo.innerHTML = BRAND.logo; }

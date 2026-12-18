@@ -1,6 +1,6 @@
 # grill-it
 
-<sub>Part of [dbalas-skills](../../README.md).</sub>
+<sub>Part of [skills](../../README.md).</sub>
 
 Puts your plan, design or idea through an interview until nothing is left assumed, in a few rounds of interactive question cards. You click instead of typing answers to a wall of questions.
 
@@ -32,10 +32,10 @@ Based on Matt Pocock's [grill-me](https://github.com/mattpocock/skills) (MIT): t
 
 | Agent | Command |
 |---|---|
-| Claude Code | `/plugin marketplace add dbalas/dbalas-skills`, then `/plugin install grill-it@dbalas-skills` |
-| Codex | `codex plugin marketplace add dbalas/dbalas-skills`, then `codex plugin add grill-it@dbalas-skills` |
-| Gemini CLI | `gemini extensions install https://github.com/dbalas/dbalas-skills` (installs every skill of the repo) |
-| Other agents | `npx skills add dbalas/dbalas-skills --skill grill-it` |
+| Claude Code | `/plugin marketplace add dbalas/skills`, then `/plugin install grill-it@skills` |
+| Codex | `codex plugin marketplace add dbalas/skills`, then `codex plugin add grill-it@skills` |
+| Gemini CLI | `gemini extensions install https://github.com/dbalas/skills` (installs every skill of the repo) |
+| Other agents | `npx skills add dbalas/skills --skill grill-it` |
 
 ## Requirements
 

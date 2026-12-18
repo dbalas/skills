@@ -1,5 +1,5 @@
 {
-  "name": "dbalas-skills",
+  "name": "skills",
   "version": "1.0.0",
   "description": "General-purpose skills for coding agents: Claude Code, Codex, Gemini CLI and more."
 }

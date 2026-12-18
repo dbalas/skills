@@ -1,4 +1,4 @@
-<h1 align="center">dbalas-skills</h1>
+<h1 align="center">skills</h1>
 
 <p align="center">
   <b>General-purpose skills for coding agents.</b><br>
@@ -36,29 +36,29 @@ In agents with plugin marketplaces, add this one once, then install the plugins 
 **Claude Code**
 
 ```text
-/plugin marketplace add dbalas/dbalas-skills
-/plugin install preview-it@dbalas-skills
-/plugin install brief-it@dbalas-skills
-/plugin install review-it@dbalas-skills
-/plugin install grill-it@dbalas-skills
+/plugin marketplace add dbalas/skills
+/plugin install preview-it@skills
+/plugin install brief-it@skills
+/plugin install review-it@skills
+/plugin install grill-it@skills
 ```
 
-From a terminal: `claude plugin marketplace add dbalas/dbalas-skills`, then `claude plugin install <plugin>@dbalas-skills`.
+From a terminal: `claude plugin marketplace add dbalas/skills`, then `claude plugin install <plugin>@skills`.
 
 **Codex**
 
 ```bash
-codex plugin marketplace add dbalas/dbalas-skills
-codex plugin add preview-it@dbalas-skills
-codex plugin add brief-it@dbalas-skills
-codex plugin add review-it@dbalas-skills
-codex plugin add grill-it@dbalas-skills
+codex plugin marketplace add dbalas/skills
+codex plugin add preview-it@skills
+codex plugin add brief-it@skills
+codex plugin add review-it@skills
+codex plugin add grill-it@skills
 ```
 
 **Gemini CLI.** Gemini installs a repository as one extension, so this command installs every skill at once.
 
 ```bash
-gemini extensions install https://github.com/dbalas/dbalas-skills
+gemini extensions install https://github.com/dbalas/skills
 ```
 
 ### One skill, any agent
@@ -66,12 +66,12 @@ gemini extensions install https://github.com/dbalas/dbalas-skills
 [`npx skills`](https://github.com/vercel-labs/skills) installs skills into Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode and 60+ more agents.
 
 ```bash
-npx skills add dbalas/dbalas-skills --skill preview-it   # one skill
-npx skills add dbalas/dbalas-skills --skill brief-it
-npx skills add dbalas/dbalas-skills --skill review-it
-npx skills add dbalas/dbalas-skills --skill grill-it
-npx skills add dbalas/dbalas-skills --all                 # every skill
-npx skills add dbalas/dbalas-skills --list                # see what is in the repo
+npx skills add dbalas/skills --skill preview-it   # one skill
+npx skills add dbalas/skills --skill brief-it
+npx skills add dbalas/skills --skill review-it
+npx skills add dbalas/skills --skill grill-it
+npx skills add dbalas/skills --all                 # every skill
+npx skills add dbalas/skills --list                # see what is in the repo
 ```
 
 Add `-a <agent>` (for example `-a codex`) to install for one agent only.
@@ -82,9 +82,9 @@ Add `-a <agent>` (for example `-a codex`) to install for one agent only.
 
 | Agent | Update | Remove |
 |---|---|---|
-| Claude Code | `claude plugin marketplace update dbalas-skills`, then `claude plugin update <plugin>@dbalas-skills` | `claude plugin uninstall <plugin>@dbalas-skills` |
-| Codex | `codex plugin marketplace upgrade dbalas-skills` | `codex plugin remove <plugin>@dbalas-skills` |
-| Gemini CLI | `gemini extensions update dbalas-skills` | `gemini extensions uninstall dbalas-skills` |
+| Claude Code | `claude plugin marketplace update skills`, then `claude plugin update <plugin>@skills` | `claude plugin uninstall <plugin>@skills` |
+| Codex | `codex plugin marketplace upgrade skills` | `codex plugin remove <plugin>@skills` |
+| Gemini CLI | `gemini extensions update skills` | `gemini extensions uninstall skills` |
 | Any agent (`npx skills`) | `npx skills update` | `npx skills remove <skill>` |
 
 ## Requirements

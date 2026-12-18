@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Report it privately through [GitHub's vulnerability reporting](https://github.com/dbalas/dbalas-skills/security/advisories/new), not in a public issue. You will get an answer within a week. Only the latest release gets fixes.
+Report it privately through [GitHub's vulnerability reporting](https://github.com/dbalas/skills/security/advisories/new), not in a public issue. You will get an answer within a week. Only the latest release gets fixes.
 
 ## What preview-it does on your machine
 

@@ -58,7 +58,7 @@ Branding lives only inside the two `/* BRAND:START … BRAND:END */` blocks, so 
 
 **Past rounds** are read-only: the verdict buttons are disabled, fields are read-only, areas cannot be drawn or deleted, and **Send** is hidden. **Copy as prompt** copies that round's feedback.
 
-**Footer**: one quiet line, "Made with ♥ · preview-it", linking to https://github.com/dbalas/dbalas-skills.
+**Footer**: one quiet line, "Made with ♥ · preview-it", linking to https://github.com/dbalas/skills.
 
 **Grid**: one section per category, in manifest order, with a heading and count. Items without a known category go into a final "Other" section. Cards use an auto-fill grid (about 250px minimum) and show:
 - a thumbnail: the first shot cropped from the top, but wide or small images (components) shown whole; a scaled, non-interactive iframe for url-only items

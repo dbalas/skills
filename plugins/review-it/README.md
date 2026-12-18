@@ -1,6 +1,6 @@
 # review-it
 
-<sub>Part of [dbalas-skills](../../README.md).</sub>
+<sub>Part of [skills](../../README.md).</sub>
 
 One exhaustive review of your branch before the PR, done by a team of agents. It sees whether you changed frontend, backend or both, launches only the reviewers that apply, checks every finding against the code, fixes what is clear and asks you about the rest. One pass, no endless loop of reviews and fixes.
 
@@ -91,10 +91,10 @@ It has to be the same session, since it takes the first review from the conversa
 
 | Agent | Command |
 |---|---|
-| Claude Code | `/plugin marketplace add dbalas/dbalas-skills`, then `/plugin install review-it@dbalas-skills` |
-| Codex | `codex plugin marketplace add dbalas/dbalas-skills`, then `codex plugin add review-it@dbalas-skills` |
-| Gemini CLI | `gemini extensions install https://github.com/dbalas/dbalas-skills` (installs every skill of the repo) |
-| Other agents | `npx skills add dbalas/dbalas-skills --skill review-it` |
+| Claude Code | `/plugin marketplace add dbalas/skills`, then `/plugin install review-it@skills` |
+| Codex | `codex plugin marketplace add dbalas/skills`, then `codex plugin add review-it@skills` |
+| Gemini CLI | `gemini extensions install https://github.com/dbalas/skills` (installs every skill of the repo) |
+| Other agents | `npx skills add dbalas/skills --skill review-it` |
 
 ## Requirements
 

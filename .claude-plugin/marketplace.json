@@ -1,5 +1,5 @@
 {
-  "name": "dbalas-skills",
+  "name": "skills",
   "description": "General-purpose skills for coding agents: Claude Code, Codex, Gemini CLI and more.",
   "owner": {
     "name": "dbalas"

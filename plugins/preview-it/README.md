@@ -4,7 +4,7 @@
 
 <h1 align="center">preview-it</h1>
 
-<p align="center"><sub>Part of <a href="../../README.md">dbalas-skills</a>.</sub></p>
+<p align="center"><sub>Part of <a href="../../README.md">skills</a>.</sub></p>
 
 <p align="center">
   <b>Review the UI your coding agent builds, screen by screen, and send the feedback straight back.</b><br>
@@ -24,7 +24,7 @@ Your agent captures the screens it changed and opens them in a review page style
 ## Quick start
 
 ```bash
-npx skills add dbalas/dbalas-skills --skill preview-it
+npx skills add dbalas/skills --skill preview-it
 ```
 
 Then ask your agent:
@@ -56,10 +56,10 @@ That's it. The agent captures the screens, opens the lab in your browser, and wa
 
 | Agent | Command |
 |---|---|
-| Any of the [60+ supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) | `npx skills add dbalas/dbalas-skills --skill preview-it` |
-| Claude Code (plugin) | `/plugin marketplace add dbalas/dbalas-skills`, then `/plugin install preview-it@dbalas-skills` |
-| Codex (plugin) | `codex plugin marketplace add dbalas/dbalas-skills`, then `codex plugin add preview-it@dbalas-skills` |
-| Gemini CLI (extension) | `gemini extensions install https://github.com/dbalas/dbalas-skills` (installs every skill of the repo) |
+| Any of the [60+ supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) | `npx skills add dbalas/skills --skill preview-it` |
+| Claude Code (plugin) | `/plugin marketplace add dbalas/skills`, then `/plugin install preview-it@skills` |
+| Codex (plugin) | `codex plugin marketplace add dbalas/skills`, then `codex plugin add preview-it@skills` |
+| Gemini CLI (extension) | `gemini extensions install https://github.com/dbalas/skills` (installs every skill of the repo) |
 | Anything else | Copy `plugins/preview-it/skills/preview-it/` into the agent's skills folder |
 
 The repo also ships an [Agent Plugins](https://agent-plugins.org) manifest (`plugin.json`) for tools that install plugins from a repository. For agents without skills support, add one line to `AGENTS.md`: *"For UI reviews, follow `<path>/preview-it/SKILL.md`."*

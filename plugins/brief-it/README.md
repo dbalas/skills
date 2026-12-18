@@ -1,6 +1,6 @@
 # brief-it
 
-<sub>Part of [dbalas-skills](../../README.md).</sub>
+<sub>Part of [skills](../../README.md).</sub>
 
 Turns what your agent just built into the note you'd send a teammate, as one short page: where to open it, two to four real screenshots, what changed, status. Styled with the project's own colours, font and logo. No marketing copy, no feature tour.
 
@@ -21,10 +21,10 @@ A note holds at most 4 ways in, 4 screenshots, 6 changes and 4 status items, in 
 
 | Agent | Command |
 |---|---|
-| Claude Code | `/plugin marketplace add dbalas/dbalas-skills`, then `/plugin install brief-it@dbalas-skills` |
-| Codex | `codex plugin marketplace add dbalas/dbalas-skills`, then `codex plugin add brief-it@dbalas-skills` |
-| Gemini CLI | `gemini extensions install https://github.com/dbalas/dbalas-skills` (installs every skill of the repo) |
-| Other agents | `npx skills add dbalas/dbalas-skills --skill brief-it` |
+| Claude Code | `/plugin marketplace add dbalas/skills`, then `/plugin install brief-it@skills` |
+| Codex | `codex plugin marketplace add dbalas/skills`, then `codex plugin add brief-it@skills` |
+| Gemini CLI | `gemini extensions install https://github.com/dbalas/skills` (installs every skill of the repo) |
+| Other agents | `npx skills add dbalas/skills --skill brief-it` |
 
 **Requirements:** Node 18+ (22+ for cropped and interactive screenshots), and Chrome, Edge or Chromium for screenshots.
 

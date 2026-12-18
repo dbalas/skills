@@ -6,8 +6,8 @@
   "author": {
     "name": "dbalas"
   },
-  "homepage": "https://github.com/dbalas/dbalas-skills/tree/main/plugins/grill-it",
-  "repository": "https://github.com/dbalas/dbalas-skills",
+  "homepage": "https://github.com/dbalas/skills/tree/main/plugins/grill-it",
+  "repository": "https://github.com/dbalas/skills",
   "license": "MIT",
   "keywords": [
     "planning",
