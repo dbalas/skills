@@ -25,7 +25,7 @@ Both run only when you type their command, never on their own.
 ## What happens
 
 1. **Map.** It lists every changed file, marks it as frontend, backend or both, and finds everything that uses what you changed. Tests, linter, type check and build start in the background.
-2. **Screens.** If something visible changed, it starts the app and takes real screenshots of the changed screens and states, at phone and desktop size.
+2. **Screens.** If something visible changed, it starts the app and captures the changed screens and states with the agent's browser or simulator tools, at phone and desktop size.
 3. **Crew.** It launches the reviewers that apply, all at once, and tells you what it is about to review.
 4. **Coverage.** Each reviewer must account for every file and every point of its checklist. What nobody covered goes back to be reviewed.
 5. **Verification.** It tries to prove each finding wrong in the code, drops the ones that do not hold, and searches the rest of the change for the same problem.
@@ -36,7 +36,7 @@ Both run only when you type their command, never on their own.
 
 | Reviewer | Frontend | Backend |
 |---|---|---|
-| Experience: UX, UI and accessibility, on real screenshots | ✓ | |
+| Experience: UX, UI and accessibility, on the running app's screens | ✓ | |
 | Code: architecture and optimization, database included | ✓ | ✓ |
 | Performance, database included | ✓ | ✓ |
 | Tests | shared | shared |
@@ -79,7 +79,7 @@ Every finding ends as fixed, yours to decide or discarded, and the counts add up
 
 ## Undo
 
-Nothing is committed, and your own uncommitted work stays as it was. The report ends with a command that removes only the fixes. Before offering it, the script checks that it gives back exactly the code you had. The patches are kept inside the repo's `.git` folder (the last 20), so they survive a restart and are never committed. If you accept decisions later, that batch gets its own command; undo the latest first.
+Nothing is committed, and your own uncommitted work stays as it was. The report ends with a command that removes only the fixes. The agent builds it with git from two snapshots kept outside your repository, and must prove that it gives back exactly the code you had before offering it; if the proof fails, the report lists the changed files instead. The patches are kept inside the repo's `.git` folder, so they survive a restart and are never committed. If you accept decisions later, that batch gets its own command; undo the latest first.
 
 ## crew-recheck
 
@@ -99,23 +99,9 @@ Run it in the same session as `/crew-review`, since it takes the first review fr
 ## Requirements
 
 - **Git.** Without it there is no diff to review and no undo command; it asks for a path instead.
-- **Node 18 or newer** for the undo command and the screenshots. Node 22 or newer adds full-page screenshots and screenshots after clicks or typing.
-- **Chrome, Edge or Chromium** for the screenshots. Set `CREW_REVIEW_CHROME` if yours is in an unusual place.
+- **Browser or simulator tools in your agent**, to capture the screens. Without them the review still runs: screens are judged from the code, and the report says so.
 
-Without Node or a browser the review still runs: screens are judged from the code, and the report says so. Pages behind a sign-in and native apps are captured with the browser or simulator tools your agent already has.
-
-## Scripts
-
-`skills/crew-review/scripts/snapshot.mjs`, zero dependencies; the agent runs it. It never touches your index or your files.
-
-| Command | What it does |
-|---|---|
-| `start <base> [folder]` | Records the code as it is now, untracked files included, and writes the full diff to a working folder outside the repo. |
-| `shots <folder> <jobs.json>` | Screenshots of the running app, at phone and desktop size unless a job gives its own. |
-| `refresh <folder>` | Records the code again right before fixing and lists what you changed meanwhile. |
-| `original <folder>` | A copy of the code from before the fixes, with the project's installed dependencies linked, to see a new test fail. |
-| `fixes <folder>` | Counts the findings, saves the fixes as a patch, checks that undoing it restores the code, and prints the undo command. |
-| `close <folder>` | For a report without fixes: counts the findings and deletes the working folder. |
+No scripts and nothing to install: the skills are instructions and checklists. The agent reads the change, captures the screens and builds the undo command with its own tools.
 
 ## Develop
 

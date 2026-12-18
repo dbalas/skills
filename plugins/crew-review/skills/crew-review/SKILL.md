@@ -10,24 +10,16 @@ argument-hint: "[PR, path or whole app] [only report] [only security, bugs…] [
 
 One pass that looks at everything, fixes what is clear and ends. Reviews usually find new problems the second time because reviewers stopped at the first few, nobody tracked what was left unread, or the fixes broke something. Every step below exists to prevent one of those. Do all the finding before any fixing, and never start a second round: that is `crew-recheck`, and only the user runs it.
 
-`$SKILL` = this file's directory. You are the coordinator. The user's prompt wins over any default here: scope, steps to skip, report format, language.
+You are the coordinator. The `references/` paths below are relative to this file's directory. The user's prompt wins over any default here: scope, steps to skip, report format, language.
 
 ## 1. Scope
 
 - **Default:** the branch against its base, plus staged, unstaged and untracked files. Base = the open PR's base, else the remote's default branch, from the merge base. On the default branch itself: unpushed commits plus uncommitted files.
 - **If the user names a PR, commit range, path or the whole app:** exactly that. A path or the whole app has no diff: the reviewers read the files, and the briefing says to report any problem in them. Never switch branches over uncommitted work; if the code to review is not checked out, review it from git and report without fixing, or ask.
 - **What counts as a finding:** a problem this change causes, exposes or makes worse.
-- Nothing to review: say so and stop. Without git, ask for a path and skip the snapshots.
+- Nothing to review: say so and stop. Without git, ask for a path; there is no undo command then.
 
-Then, from the repo:
-
-```bash
-node $SKILL/scripts/snapshot.mjs start <base> [parent-folder]
-```
-
-`<base>` is the base branch or commit; for a path or the whole app, `HEAD`. It saves the code as it is now, untracked files included, without touching the user's index or files, and answers with the working `folder` (outside the repo; pass your session's scratch folder as parent if you have one), the changed `files`, `changedLines` and the files with `uncommitted` work. The whole change is in `<folder>/change.diff`. Write every path out in full: shell variables do not survive between commands and may be blocked.
-
-If the script cannot run, get the diff from git yourself and continue without an undo command. Never build that patch by another route: a wrong one can delete the user's files.
+Get the change from git yourself: the list of files and the full diff, untracked files included. Make a working folder outside the repo (your session's scratch folder, or a new temporary one) and save the diff there as `change.diff` for the reviewers, who may not be allowed to run git. Note which files already have uncommitted work. Write every path out in full: shell variables do not survive between commands and may be blocked.
 
 ## 2. Map
 
@@ -38,17 +30,7 @@ Build this before launching anyone. It is what makes the review exhaustive.
 3. **Reach:** for every changed or removed function, component, type, endpoint, event, table, column, config key or style token: who uses it. Search for each one, including uses by string (routes, reflection, SQL, translation keys). These callers are part of the review.
 4. **Rules:** the project's own (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING`, design docs, lint config) and how neighbouring code does the same thing.
 5. **Baseline:** start the project's tests, linter, type check and build now, in the background if you can, so they run while the crew reviews. In a monorepo, those of the affected packages. Keep the failures that were already there. Local and test environments only. Never against a shared, staging or production database.
-6. **Running app and screens** (only if something visible changed): find how to start it and start it, unless it is already running. Then capture every changed screen, and each state the change adds (empty, error, open dialog, long content), with test data. Write the jobs to `<folder>/jobs.json` and run:
-
-   ```bash
-   node $SKILL/scripts/snapshot.mjs shots <folder> <folder>/jobs.json
-   ```
-   ```json
-   [{ "name": "orders", "url": "http://localhost:3000/orders" },
-    { "name": "orders-long-search", "url": "http://localhost:3000/orders", "actions": [{ "type": ["#q", "a very long search text"] }, { "wait": 400 }] }]
-   ```
-
-   Each job gives a phone and a desktop image in `<folder>/shots/`, taken with the installed Chrome, Edge or Chromium (Node 22+ for full pages and actions). Other fields: `w` and `h` for one size only, `scheme` (`light`, `dark`), `selector`, `fullPage`, `wait`, and the actions `click`, `hover`, `type`, `press`, `scroll`, `wait`. For pages behind a sign-in, native apps and anything else the script cannot reach, use your own browser or simulator tools and save the images there. Sign in only with the project's test credentials. Look at every image yourself. If the app cannot run or nothing can capture it, the experience group reviews from code and the report says so.
+6. **Running app and screens** (only if something visible changed): find how to start it and start it, unless it is already running. With your browser or simulator tools, capture every changed screen and each state the change adds (empty, error, open dialog, long content), at phone and desktop size, with test data, and save the images in `<folder>/shots/`. Sign in only with the project's test credentials. Look at every image yourself. If the app cannot run or you have no tool to capture it, the experience group reviews from code and the report says so.
 
 Write the intent, files with their side, reach list, rules, scope and app URL to `<folder>/briefing.md`. Then tell the user in one or two lines what you are about to review, on which sides, with which groups, and what you skip. Do not wait for an answer.
 
@@ -71,7 +53,7 @@ Launch one real subagent per group that applies, all at once, on the session's o
 
 Keep each prompt short and let the reviewer read the rest. Give it its group, the files assigned to it, and the absolute paths of `references/reviewer.md` (its instructions and the format to return), its checklist and part, `briefing.md` and `change.diff`. If subagents cannot read those paths, paste the contents.
 
-**Large changes.** A reviewer that cannot read its files in full misses things. Over about 3,000 changed lines (`changedLines`), or when the files of one group are too long to read whole, split the change by feature into slices under that size, with one reviewer per group and slice. Each reviewer gets the files of its slice and reads only their part of `change.diff`. A file that links two slices goes to both. If that makes more than 16 reviewers, tell the user how many and ask before launching. Many small files need no split.
+**Large changes.** A reviewer that cannot read its files in full misses things. Over about 3,000 changed lines, or when the files of one group are too long to read whole, split the change by feature into slices under that size, with one reviewer per group and slice. Each reviewer gets the files of its slice and reads only their part of `change.diff`. A file that links two slices goes to both. If that makes more than 16 reviewers, tell the user how many and ask before launching. Many small files need no split.
 
 The Experience reviewer also gets the paths of the images in `<folder>/shots/`, and the app's URL if it has browser tools of its own.
 
@@ -101,10 +83,10 @@ Check each finding's `clear` or `ask` yourself; when in doubt, it is `ask`.
 
 **`ask`: leave it alone and put it to the user.** Migrations or anything that touches stored data, public APIs or contracts others use, new or upgraded dependencies, changes to design, copy or product behaviour, deleting something that may be in use, large refactors, or two reasonable solutions.
 
-- If the user only wants a report, run `snapshot.mjs close <folder>`: it counts the findings and deletes the working folder. Stop the app if you started it and skip to step 8.
-- Wait for the baseline to finish before the first edit, then run `snapshot.mjs refresh <folder>`. If it lists files, the user kept working: check that the findings in them still hold.
+- If the user only wants a report, stop the app if you started it and skip to step 8.
+- Wait for the baseline to finish. Then read `references/undo.md` and take its "before" snapshot, right before your first edit.
 - Order the fixes by dependency and apply them in one go, at the root cause, as the smallest change that fully solves the problem. Follow the project's style. No extra improvements.
-- Write the tests that matter: one for each bug you fixed, which must fail without the fix, and the missing ones for new logic. To see it fail, run `snapshot.mjs original <folder>`: it makes a copy of the code from before your fixes, with the project's installed dependencies linked. Copy your new test files into it and run them there with a time limit (broken code can hang instead of failing), never by swapping files in the working tree. If they cannot run in the copy, say in the report that the test was not seen failing. Use the project's test tools. If it has none, do not set any up: it goes to `ask`.
+- Write the tests that matter: one for each bug you fixed, which must fail without the fix, and the missing ones for new logic. To see it fail, run it on a copy of the code from before your fixes (`references/undo.md` says how to make it), with a time limit, since broken code can hang instead of failing. Never swap files in the working tree for this. If the tests cannot run in the copy, say in the report that the test was not seen failing. Use the project's test tools. If it has none, do not set any up: it goes to `ask`.
 - The user may have uncommitted work in the same files. To undo a fix, reverse your own edit. Never use `git checkout`, `restore`, `reset`, `stash` or `clean`.
 
 ## 7. Final check, once
@@ -112,19 +94,21 @@ Check each finding's `clear` or `ask` yourself; when in doubt, it is `ask`.
 1. Run the same commands as the baseline. Any new failure is yours to fix.
 2. Read the diff of your fixes once, from start to end, with the callers of what you touched. For visual fixes, capture the screens again and look at them.
 3. If a fix broke something, correct it. If that is not immediate, undo it and report the finding as pending.
-4. Run `snapshot.mjs fixes <folder>`. It refuses while a line of `findings.md` has no outcome. Then it counts the findings, saves your changes as a patch inside the repo's `.git` folder, proves that undoing it gives back the code from before, deletes the working files and answers with the counts and the `undo` command.
+4. Build and prove the undo command with `references/undo.md`. Without its proof there is no undo command.
 
 Then stop. Do not relaunch reviewers. Do not commit, push or comment on a PR unless the user asked. Stop the app if you started it.
 
 ## 8. Report
 
-In the format the user asked for. If they asked for none, a short message in the chat, in their language:
+First count the findings by outcome, with `grep -c '^- fix'` (then `ask`, `discarded`) on `findings.md`: do not estimate, and no line may be left without an outcome. In the format the user asked for or, if they asked for none, a short message in the chat, in their language:
 
-- **The count first**, as the script gave it: findings = fixed + waiting for the user + discarded.
+- **The count first:** findings = fixed + waiting for the user + discarded.
 - **Fixed:** one line each, most severe first: what was wrong and where. Group the minor ones.
 - **Your call:** the `ask` findings, each with the problem, your recommendation and what it affects.
 - **Not reviewed:** groups skipped, gaps, the app not running, checks that could not run, failures that were there before. Leave it out if there is nothing.
 - **Checks:** tests, lint, types and build, as they really ended.
-- **To undo:** the files you changed, marking those that already had the user's uncommitted work, and the `undo` command exactly as the script gave it, which removes only your fixes. No command from the script: leave it out.
+- **To undo:** the files you changed, marking those that already had the user's uncommitted work, and the undo command, which removes only your fixes. If its proof did not hold, say there is none.
 
-Each line says what happens to the user or the product, not only to the code. List the discarded ones only if asked. Then ask for the decisions in "Your call" all together, with the interactive question tool if there is one. The first choice applies all your recommendations at once. Apply what the user accepts with steps 6 and 7, starting with `refresh`. That batch gets its own undo command, to run before the first one.
+Each line says what happens to the user or the product, not only to the code. List the discarded ones only if asked. Then ask for the decisions in "Your call" all together, with the interactive question tool if there is one. The first choice applies all your recommendations at once. Apply what the user accepts with steps 6 and 7. That batch gets its own snapshots and its own undo command, to run before the first one.
+
+Delete the working folder when nothing is left for the user to decide. The undo patch stays.
