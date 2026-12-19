@@ -7,21 +7,21 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-4f46e5" alt="MIT license">
-  <img src="https://img.shields.io/badge/skills-5-4f46e5" alt="5 skills">
+  <img src="https://img.shields.io/badge/skills-4-4f46e5" alt="4 skills">
   <img src="https://img.shields.io/badge/dependencies-0-4f46e5" alt="Zero dependencies">
   <img src="https://img.shields.io/badge/node-%E2%89%A518-4f46e5" alt="Node 18 or newer">
 </p>
 
 ## Skills
 
-Generic skills that work in any project and any agent: no project-specific setup, no dependencies to install. Four plugins, five skills.
+Generic skills that work in any project and any agent: no project-specific setup, no dependencies to install. Four plugins, one skill each.
 
 | Skill | What it does | Start it with | Version |
 |---|---|---|---|
 | **[preview-it](plugins/preview-it)** | Opens the screens your agent changed in a review page styled like your project. You approve them or mark what to change, and the feedback goes straight back to the session, round after round. | *"let me review the checkout screens"* or `/preview-it` | 0.5.0 |
 | **[brief-it](plugins/brief-it)** | Turns what you just built into the note you'd send a teammate, as one short page: where to open it, real screenshots, what changed and its status, in the project's own look. You get a Claude artifact, or one offline HTML file. | `/brief-it` | 0.1.0 |
 | **[review-it](plugins/review-it)** | Reviews your branch once, thoroughly, before the PR, with a team of agents: frontend (UX, UI and accessibility on the running app's screens), backend or both, depending on what changed. It verifies every finding, fixes the clear ones, asks about the rest and gives you a command that undoes only its fixes. Run it again on the same change for a smaller second look. | `/review-it`, and `/review-it` again if you want a second look | 0.3.0 |
-| **[grill-it](plugins/grill-it)** | Puts your plan, design or idea through an interview until nothing is left assumed, in a few rounds of interactive question cards. Every question comes with a recommended answer and room for your own, and the obvious decisions are confirmed in one go. | `/grill-it` | 0.1.0 |
+| **[grill-it](plugins/grill-it)** | Interviews you about your plan, design or idea until nothing that matters is left assumed, in about four interactive question cards. It recommends an answer wherever there is one to make, always leaves room for yours, confirms the obvious decisions in one go and reads back what it filled in before anything is built. | `/grill-it` | 0.2.0 |
 
 Each skill has its own README with the details: [preview-it](plugins/preview-it/README.md), [brief-it](plugins/brief-it/README.md), [review-it](plugins/review-it/README.md), [grill-it](plugins/grill-it/README.md).
 

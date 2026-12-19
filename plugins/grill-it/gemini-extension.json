@@ -1,5 +1,5 @@
 {
   "name": "grill-it",
-  "version": "0.1.0",
-  "description": "Stress-tests a plan, design or idea in a few rounds of interactive question cards: every question comes with a recommended answer and room for your own, and obvious decisions are confirmed in one go."
+  "version": "0.2.0",
+  "description": "Interviews you about a plan, design or idea in about four interactive question cards: a recommendation wherever there is one to make, always room for your own answer, and obvious decisions confirmed in one go."
 }

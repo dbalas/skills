@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "grill-it",
-  "version": "0.1.0",
-  "description": "Stress-tests a plan, design or idea in a few rounds of interactive question cards: every question comes with a recommended answer and room for your own, and obvious decisions are confirmed in one go.",
+  "version": "0.2.0",
+  "description": "Interviews you about a plan, design or idea in about four interactive question cards: a recommendation wherever there is one to make, always room for your own answer, and obvious decisions confirmed in one go.",
   "author": {
     "name": "dbalas"
   },
@@ -29,7 +29,7 @@
         "defaultPrompt": [
           "/grill-it the plan we just discussed"
         ],
-        "longDescription": "Interviews you about a plan, design or idea until nothing is left assumed. Every question is an interactive card with a recommended answer first and room to write your own. Independent decisions are asked together, obvious ones are confirmed in a single card, and facts are looked up instead of asked."
+        "longDescription": "Interviews you about a plan, design or idea until nothing is left assumed. It takes about four interactive cards: the shape, the decisions, the edges people forget and the exact words. Recommendations come first, you can always write your own answer, obvious decisions are confirmed in a single question, and facts are looked up instead of asked."
       }
     }
   }

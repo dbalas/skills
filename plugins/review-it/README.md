@@ -101,7 +101,7 @@ It has to be the same session, since it takes the first review from the conversa
 - **Git.** Without it there is no diff to review and no undo command; it asks for a path instead.
 - **Browser or simulator tools in your agent**, to capture the screens. Without them the review still runs: screens are judged from the code, and the report says so.
 
-No scripts and nothing to install: the skills are instructions and checklists. The agent reads the change, captures the screens and builds the undo command with its own tools.
+No scripts and nothing to install: the skill is instructions and checklists. The agent reads the change, captures the screens and builds the undo command with its own tools.
 
 ## Develop
 
